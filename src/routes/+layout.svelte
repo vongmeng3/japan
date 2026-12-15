@@ -2,6 +2,7 @@
 	import favicon from '#lib/assets/favicon.svg';
 	import { onMount } from 'svelte';
 	import LogoMark from '#lib/components/LogoMark.svelte';
+	import PixelSky from '#lib/components/PixelSky.svelte';
 	import Wordmark from '#lib/components/Wordmark.svelte';
 	import LanguageToggle from '#lib/components/LanguageToggle.svelte';
 	import ThemeToggle from '#lib/components/ThemeToggle.svelte';
@@ -131,8 +132,12 @@
 </main>
 
 <footer>
-	<LogoMark size={52} face glow />
-	<p>© {new Date().getFullYear()} {profile.name} · {i18n.t(ui.footer)}</p>
+	<!-- Pixel sky (continuing from the contact section's curve) and water behind everything -->
+	<PixelSky dark={theme.current === 'dark'} clear={['.foot-main']} />
+	<div class="foot-main">
+		<LogoMark size={52} face glow />
+		<p>© {new Date().getFullYear()} {profile.name} · {i18n.t(ui.footer)}</p>
+	</div>
 </footer>
 
 <style>
@@ -651,11 +656,14 @@
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		gap: 0.75rem;
-		padding: 2.5rem 1rem;
-		border-top: 1px solid var(--border);
-		/* Follows the theme: soft grey-blue in light mode, near-black in dark mode */
-		background: var(--bg-2);
+		position: relative;
+		overflow: hidden;
+		/* Room at the bottom for the strip of pixel water */
+		padding: 1.75rem clamp(1rem, 4vw, 3rem) 6.75rem;
+		/* No border: the footer fades in from the colour of the contact section above it, so there
+		   is no hard line.
+		   Follows the theme: soft grey-blue in light mode, near-black in dark mode. */
+		background: linear-gradient(to bottom, var(--scene-bg, var(--bg)), var(--bg-2) 6rem);
 		color: var(--text-muted);
 		transition: background-color 0.35s;
 		font-size: 0.8rem;
@@ -664,6 +672,16 @@
 
 	footer p {
 		margin: 0;
+	}
+
+	/* Logo and text sit above the pixel background, in the sky above the water */
+	.foot-main {
+		position: relative;
+		z-index: 1;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.75rem;
 	}
 
 	@media (max-width: 1180px) {

@@ -4,6 +4,7 @@
 	import EntryList from '#lib/components/EntryList.svelte';
 	import Gallery from '#lib/components/Gallery.svelte';
 	import Hero from '#lib/components/Hero.svelte';
+	import PixelSky from '#lib/components/PixelSky.svelte';
 	import PixelPortrait from '#lib/components/PixelPortrait.svelte';
 	import CountUp from '#lib/components/CountUp.svelte';
 	import GlassCard, { type GlassIcon } from '#lib/components/GlassCard.svelte';
@@ -84,8 +85,8 @@
 	}[] = [
 		{ x: 11, y: 42, mx: 13, my: 91, size: 80, r: -12, icon: 'lock' },
 		{ x: 88, y: 36, mx: 87, my: 90, size: 90, r: 10, icon: 'shield' },
-		{ x: 13, y: 93, mx: 38, my: 93, size: 62, r: 16, icon: 'terminal' },
-		{ x: 87, y: 92, mx: 62, my: 92, size: 68, r: -14, icon: 'flag' }
+		{ x: 13, y: 87, mx: 38, my: 93, size: 62, r: 16, icon: 'terminal' },
+		{ x: 87, y: 86, mx: 62, my: 92, size: 68, r: -14, icon: 'flag' }
 	];
 
 	const photoAlt = $derived(
@@ -325,7 +326,14 @@
 <!-- 07 · Contact — always dark, a glowing arch rising from the page, with a big button -->
 <section id="contact" class="contact" aria-labelledby="contact-title">
 	<div class="contact-rim" aria-hidden="true"></div>
-	<div class="contact-bg" aria-hidden="true"></div>
+	<!-- The dark dome; the pixel sky fills it, clipped to the curve, and runs on into the footer -->
+	<div class="contact-bg" aria-hidden="true">
+		<PixelSky
+			dark={theme.current === 'dark'}
+			water={false}
+			clear={['.chip', '.headline', '.lead', '.mega', '.contact-links']}
+		/>
+	</div>
 	<div class="contact-cards" aria-hidden="true">
 		{#each contactCards as card, i (i)}
 			<div
