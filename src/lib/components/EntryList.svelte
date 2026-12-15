@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { Entry } from '#lib/data/profile.ts';
+	import { i18n } from '#lib/i18n.svelte.ts';
 
 	interface Props {
 		entries: Entry[];
@@ -11,17 +12,17 @@
 </script>
 
 <ul class:timeline class:grid={!timeline}>
-	{#each entries as entry (entry.title)}
+	{#each entries as entry (entry)}
 		<li class="card">
-			<h3>{entry.title}</h3>
+			<h3>{i18n.t(entry.title)}</h3>
 			{#if entry.place || entry.period}
 				<p class="meta">
-					{#if entry.place}<span>{entry.place}</span>{/if}
-					{#if entry.period}<span class="period">{entry.period}</span>{/if}
+					{#if entry.place}<span>{i18n.t(entry.place)}</span>{/if}
+					{#if entry.period}<span class="period">{i18n.t(entry.period)}</span>{/if}
 				</p>
 			{/if}
 			{#if entry.description}
-				<p class="desc">{entry.description}</p>
+				<p class="desc">{i18n.t(entry.description)}</p>
 			{/if}
 		</li>
 	{/each}
