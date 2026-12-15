@@ -25,3 +25,6 @@ vite.config.ts.timestamp-*
 
 # Local knowledge graph from graphify
 graphify-out/
+
+# Local Claude Code settings
+.claude/
