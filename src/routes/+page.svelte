@@ -84,8 +84,8 @@
 	}[] = [
 		{ x: 11, y: 42, mx: 13, my: 91, size: 80, r: -12, icon: 'lock' },
 		{ x: 88, y: 36, mx: 87, my: 90, size: 90, r: 10, icon: 'shield' },
-		{ x: 13, y: 93, mx: 38, my: 93, size: 62, r: 16, icon: 'terminal' },
-		{ x: 87, y: 92, mx: 62, my: 92, size: 68, r: -14, icon: 'flag' }
+		{ x: 13, y: 87, mx: 38, my: 93, size: 62, r: 16, icon: 'terminal' },
+		{ x: 87, y: 86, mx: 62, my: 92, size: 68, r: -14, icon: 'flag' }
 	];
 
 	const photoAlt = $derived(

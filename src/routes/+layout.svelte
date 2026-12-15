@@ -669,9 +669,10 @@
 		position: relative;
 		overflow: hidden;
 		padding: 2.5rem clamp(1rem, 4vw, 3rem) 1.5rem;
-		border-top: 1px solid var(--border);
-		/* Follows the theme: soft grey-blue in light mode, near-black in dark mode */
-		background: var(--bg-2);
+		/* No border: the footer fades in from the colour of the contact section above it, so there
+		   is no hard line.
+		   Follows the theme: soft grey-blue in light mode, near-black in dark mode. */
+		background: linear-gradient(to bottom, var(--scene-bg, var(--bg)), var(--bg-2) 6rem);
 		color: var(--text-muted);
 		transition: background-color 0.35s;
 		font-size: 0.8rem;
