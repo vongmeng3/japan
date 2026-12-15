@@ -1,6 +1,6 @@
 <!--
 	Opening scene, pinned while you scroll through it (as in the reference video):
-	  1. Intro: the TVM logo assembles from flying strokes, then the words rise in.
+	  1. Intro: the TVM logo assembles from flying strokes, then the full name rises in.
 	  2. Falling code (binary, hex, letters) floods the screen while glass security cards float up.
 	  3. The camera pushes in, then the dark scene shrinks into a glowing dome and reveals the page.
 -->
@@ -17,6 +17,17 @@
 
 	const t = i18n.t;
 	const words = $derived(hero.headline[i18n.lang]);
+	const family = $derived(hero.headlineFamily[i18n.lang]);
+
+	// The name's slow intro only plays on first load. After a language switch the new name
+	// appears quickly instead of waiting for the intro's delay again.
+	let quick = $state(false);
+	let firstLang: string | undefined;
+	$effect(() => {
+		const lang = i18n.lang;
+		if (firstLang === undefined) firstLang = lang;
+		else if (lang !== firstLang) quick = true;
+	});
 
 	// Position (% of the screen), depth (bigger = closer, larger, faster) and tilt.
 	// Kept around the edges so the centre stays free for the satellite.
@@ -252,15 +263,15 @@
 		</div>
 
 		<div class="intro">
+			<!-- The photo later glides to the centre and shrinks into the satellite -->
 			<div class="mark" bind:this={mark}>
 				<!-- TVM assembles, then turns into the face on its own (as in the reference) -->
 				<LogoMark size={170} assemble glow delay={150} transformAt={1900} />
 			</div>
 			<p class="chip">{t(hero.badge)}</p>
-			<h1>
-				{#each words as word, i (word)}
-					<span class="word" style:--w={i}>{word}</span>
-				{/each}
+			<h1 class:quick>
+				<!-- prettier-ignore -->
+				{#each words as word, i (word)}<span class="word" class:family={i === family} style:--w={i}>{word}</span>{/each}
 			</h1>
 			<p class="lede">{t(hero.intro)}</p>
 			<div class="actions">
@@ -464,12 +475,22 @@
 
 	.word {
 		display: inline-block;
-		margin: 0 0.12em;
 		animation: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 		animation-delay: calc(2.7s + var(--w) * 0.16s);
 	}
 
-	.word:last-child {
+	/* A space between the English given and family names (Japanese has the ・ instead) */
+	:global(html[lang='en']) .word + .word {
+		margin-left: 0.25em;
+	}
+
+	.quick .word {
+		animation-duration: 0.45s;
+		animation-delay: calc(var(--w) * 0.06s);
+	}
+
+	/* Family name in the blue gradient */
+	.family {
 		background: linear-gradient(90deg, var(--hl-from), var(--hl-to));
 		background-clip: text;
 		color: transparent;
@@ -484,7 +505,8 @@
 	}
 
 	.lede {
-		max-width: 34rem;
+		max-width: 36rem;
+		text-wrap: balance;
 		margin: 1.25rem 0 0;
 		color: var(--text-muted);
 		font-size: 0.98rem;
