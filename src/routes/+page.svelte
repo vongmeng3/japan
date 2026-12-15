@@ -4,6 +4,7 @@
 	import EntryList from '#lib/components/EntryList.svelte';
 	import Gallery from '#lib/components/Gallery.svelte';
 	import Hero from '#lib/components/Hero.svelte';
+	import PixelSky from '#lib/components/PixelSky.svelte';
 	import PixelPortrait from '#lib/components/PixelPortrait.svelte';
 	import CountUp from '#lib/components/CountUp.svelte';
 	import GlassCard, { type GlassIcon } from '#lib/components/GlassCard.svelte';
@@ -325,7 +326,14 @@
 <!-- 07 · Contact — always dark, a glowing arch rising from the page, with a big button -->
 <section id="contact" class="contact" aria-labelledby="contact-title">
 	<div class="contact-rim" aria-hidden="true"></div>
-	<div class="contact-bg" aria-hidden="true"></div>
+	<!-- The dark dome; the pixel sky fills it, clipped to the curve, and runs on into the footer -->
+	<div class="contact-bg" aria-hidden="true">
+		<PixelSky
+			dark={theme.current === 'dark'}
+			water={false}
+			clear={['.chip', '.headline', '.lead', '.mega', '.contact-links']}
+		/>
+	</div>
 	<div class="contact-cards" aria-hidden="true">
 		{#each contactCards as card, i (i)}
 			<div

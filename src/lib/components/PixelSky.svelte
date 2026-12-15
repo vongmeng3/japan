@@ -1,19 +1,27 @@
 <!--
-	Animated pixel-art background for the whole footer, drawn behind its content:
+	Animated pixel-art sky, drawn behind the content of the element it is placed in (it fills it):
 	  - twinkling pixel stars and slowly drifting pixel clouds, plus the odd shooting star at night
-	  - a slim band of pixel water along the bottom, starting just behind the base of the two
-	    landmark scenes, with ripple streaks drifting across it
+	  - optionally a slim band of pixel water along the bottom, with ripple streaks drifting across
+	Used inside the contact section's curved dome and in the footer, so one sky runs from the curve
+	down to the water. Stars are kept out from behind the given text so it stays readable.
 	Rendered at a quarter of the screen resolution (one art pixel = 4 CSS pixels) and scaled up
-	without smoothing. Follows the light / dark theme. Only animates while the footer is on screen.
+	without smoothing. Follows the light / dark theme. Only animates while it is on screen.
 -->
 <script lang="ts">
 	import { onMount } from 'svelte';
 
 	interface Props {
 		dark?: boolean;
+		/** Draw the strip of water along the bottom. */
+		water?: boolean;
+		/**
+		 * CSS selectors of text to keep stars away from, looked up inside the nearest section or
+		 * footer around this sky.
+		 */
+		clear?: string[];
 	}
 
-	let { dark = true }: Props = $props();
+	let { dark = true, water = true, clear = [] }: Props = $props();
 
 	/** CSS pixels per art pixel. */
 	const P = 4;
@@ -50,6 +58,7 @@
 		const ctx = canvas.getContext('2d');
 		if (!ctx) return;
 		const footer = canvas.parentElement as HTMLElement;
+		const scope = canvas.closest<HTMLElement>('section, footer') ?? footer;
 		const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 		let seed = 41;
@@ -60,7 +69,7 @@
 
 		let W = 0;
 		let H = 0;
-		/** Row where the water starts (the scenes' shoreline). */
+		/** Row where the water starts (the bottom row when there is no water). */
 		let shore = 0;
 		let image: ImageData | null = null;
 		let stars: { x: number; y: number; phase: number; speed: number }[] = [];
@@ -75,26 +84,22 @@
 			canvas.width = W;
 			canvas.height = H;
 			image = ctx.createImageData(W, H);
-			// The shoreline sits just behind the base of the landmark scenes (they overlap it a
-			// little), so the water shows behind them, never in front
-			const scene = footer.querySelector<HTMLElement>('.pixel-fuji canvas');
-			if (scene) {
-				const r = scene.getBoundingClientRect();
-				shore = Math.round((r.bottom - box.top) / P) - 2;
-			} else shore = H - 8;
-			shore = Math.min(H - 2, Math.max(4, shore));
-			// Keep the sky clear behind the logo and copyright text so they stay readable
-			const text = footer.querySelector<HTMLElement>('.foot-main')?.getBoundingClientRect();
-			const clear = text
-				? {
-						x0: (text.left - box.left) / P - 3,
-						x1: (text.right - box.left) / P + 3,
-						y0: (text.top - box.top) / P - 2,
-						y1: (text.bottom - box.top) / P + 2
-					}
-				: null;
+			// The water: a strip along the bottom (about 60 screen pixels tall)
+			shore = water ? Math.min(H - 2, Math.max(4, H - 15)) : H;
+			// Keep the sky clear behind the given text so it stays readable
+			const zones = clear.flatMap((sel) =>
+				[...scope.querySelectorAll<HTMLElement>(sel)].map((el) => {
+					const r = el.getBoundingClientRect();
+					return {
+						x0: (r.left - box.left) / P - 3,
+						x1: (r.right - box.left) / P + 3,
+						y0: (r.top - box.top) / P - 2,
+						y1: (r.bottom - box.top) / P + 2
+					};
+				})
+			);
 			const inClear = (x: number, y: number) =>
-				!!clear && x >= clear.x0 && x <= clear.x1 && y >= clear.y0 && y <= clear.y1;
+				zones.some((z) => x >= z.x0 && x <= z.x1 && y >= z.y0 && y <= z.y1);
 			seed = 41;
 			stars = Array.from({ length: Math.round((W * shore) / 90) }, () => ({
 				x: Math.floor(rand() * W),
@@ -155,6 +160,11 @@
 					set(Math.round(shooting.x - k), Math.round(shooting.y - k * 0.5), c.star, 255 - k * 40);
 			}
 
+			if (!water) {
+				ctx.putImageData(image, 0, 0);
+				return;
+			}
+
 			// The water band, from the shoreline to the bottom
 			for (let y = shore; y < H; y++) {
 				const f = (y - shore) / Math.max(1, H - shore);
@@ -196,7 +206,7 @@
 			};
 		}
 
-		// Animate only while the footer is on screen, at about 12 frames a second
+		// Animate only while on screen, at about 12 frames a second
 		let frame = 0;
 		let last = 0;
 		const loop = (now: number) => {
@@ -237,10 +247,10 @@
 	});
 </script>
 
-<canvas class="footer-pixels" bind:this={canvas} aria-hidden="true"></canvas>
+<canvas class="pixel-sky" bind:this={canvas} aria-hidden="true"></canvas>
 
 <style>
-	.footer-pixels {
+	.pixel-sky {
 		position: absolute;
 		inset: 0;
 		z-index: 0;
