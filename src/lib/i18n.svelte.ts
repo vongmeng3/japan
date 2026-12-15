@@ -90,6 +90,14 @@ export const ui = {
 		ja: 'SvelteKit と Cloudflare Workers で構築',
 		en: 'Built with SvelteKit & Cloudflare Workers'
 	},
+	angkorArt: {
+		ja: 'カンボジアのアンコール・ワットのピクセルアート',
+		en: 'Pixel art of Angkor Wat, Cambodia'
+	},
+	japanArt: {
+		ja: '富士山と鳥居のピクセルアート',
+		en: 'Pixel art of Mount Fuji and a torii gate, Japan'
+	},
 	description: {
 		ja: 'カンボジア出身、サイバーセキュリティを学ぶ大学生・CTFプレイヤーのポートフォリオ。',
 		en: 'Portfolio of a cybersecurity student and CTF player from Cambodia.'

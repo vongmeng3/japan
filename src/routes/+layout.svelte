@@ -2,6 +2,9 @@
 	import favicon from '#lib/assets/favicon.svg';
 	import { onMount } from 'svelte';
 	import LogoMark from '#lib/components/LogoMark.svelte';
+	import FooterPixels from '#lib/components/FooterPixels.svelte';
+	import PixelAngkor from '#lib/components/PixelAngkor.svelte';
+	import PixelFuji from '#lib/components/PixelFuji.svelte';
 	import Wordmark from '#lib/components/Wordmark.svelte';
 	import LanguageToggle from '#lib/components/LanguageToggle.svelte';
 	import ThemeToggle from '#lib/components/ThemeToggle.svelte';
@@ -131,8 +134,19 @@
 </main>
 
 <footer>
-	<LogoMark size={52} face glow />
-	<p>© {new Date().getFullYear()} {profile.name} · {i18n.t(ui.footer)}</p>
+	<!-- Pixel sky and water behind everything -->
+	<FooterPixels dark={theme.current === 'dark'} />
+	<!-- Cambodia on the left, Japan on the right -->
+	<div class="scene left">
+		<PixelAngkor label={i18n.t(ui.angkorArt)} />
+	</div>
+	<div class="foot-main">
+		<LogoMark size={52} face glow />
+		<p>© {new Date().getFullYear()} {profile.name} · {i18n.t(ui.footer)}</p>
+	</div>
+	<div class="scene right">
+		<PixelFuji dark={theme.current === 'dark'} label={i18n.t(ui.japanArt)} />
+	</div>
 </footer>
 
 <style>
@@ -648,11 +662,13 @@
 	}
 
 	footer {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		gap: 0.75rem;
-		padding: 2.5rem 1rem;
+		display: grid;
+		grid-template-columns: 1fr auto 1fr;
+		align-items: end;
+		gap: 1.5rem;
+		position: relative;
+		overflow: hidden;
+		padding: 2.5rem clamp(1rem, 4vw, 3rem) 1.5rem;
 		border-top: 1px solid var(--border);
 		/* Follows the theme: soft grey-blue in light mode, near-black in dark mode */
 		background: var(--bg-2);
@@ -664,6 +680,44 @@
 
 	footer p {
 		margin: 0;
+	}
+
+	/* Content sits above the pixel background */
+	.foot-main,
+	.scene {
+		position: relative;
+		z-index: 1;
+	}
+
+	/* Logo and text up in the sky, above the water */
+	.foot-main {
+		display: flex;
+		flex-direction: column;
+		align-self: start;
+		align-items: center;
+		gap: 0.75rem;
+	}
+
+	.scene.left {
+		justify-self: start;
+	}
+
+	.scene.right {
+		justify-self: end;
+	}
+
+	/* Phones: the text on top, the two scenes side by side underneath */
+	@media (max-width: 860px) {
+		footer {
+			grid-template-columns: 1fr 1fr;
+			gap: 1rem;
+		}
+
+		.foot-main {
+			grid-column: 1 / -1;
+			order: -1;
+			padding-bottom: 0;
+		}
 	}
 
 	@media (max-width: 1180px) {
