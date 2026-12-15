@@ -1,9 +1,46 @@
 <!doctype html>
-<html lang="en">
+<html lang="ja">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="text-scale" content="scale" />
+		<script>
+			// Apply the colour theme before the page paints.
+			try {
+				const saved = localStorage.getItem('theme');
+				// Light mode is the default; a visitor's saved choice still wins.
+				document.documentElement.dataset.theme = saved === 'dark' ? 'dark' : 'light';
+			} catch {
+				document.documentElement.dataset.theme = 'light';
+			}
+
+			// "Lite" mode for slow or data-saving devices: fewer, cheaper effects.
+			try {
+				const n = navigator;
+				if (
+					(n.hardwareConcurrency && n.hardwareConcurrency <= 4) ||
+					(n.deviceMemory && n.deviceMemory <= 4) ||
+					(n.connection && n.connection.saveData)
+				) {
+					document.documentElement.dataset.perf = 'lite';
+				}
+			} catch {
+				// Keep the full experience.
+			}
+		</script>
+		<style>
+			/* Typed custom properties, so dragged cards can glide back to their place */
+			@property --drag-x {
+				syntax: '<length>';
+				inherits: false;
+				initial-value: 0px;
+			}
+			@property --drag-y {
+				syntax: '<length>';
+				inherits: false;
+				initial-value: 0px;
+			}
+		</style>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">
