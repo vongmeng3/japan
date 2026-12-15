@@ -8,10 +8,10 @@
 			// Apply the colour theme before the page paints.
 			try {
 				const saved = localStorage.getItem('theme');
-				// Light mode is the default; a visitor's saved choice still wins.
-				document.documentElement.dataset.theme = saved === 'dark' ? 'dark' : 'light';
+				// Dark mode is the default; a visitor's saved choice still wins.
+				document.documentElement.dataset.theme = saved === 'light' ? 'light' : 'dark';
 			} catch {
-				document.documentElement.dataset.theme = 'light';
+				document.documentElement.dataset.theme = 'dark';
 			}
 
 			// "Lite" mode for slow or data-saving devices: fewer, cheaper effects.

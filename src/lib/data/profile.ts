@@ -267,14 +267,19 @@ export const hero = {
 		ja: 'サイバーセキュリティ学生 · CTFプレイヤー',
 		en: 'Cybersecurity Student · CTF Player'
 	},
-	/** Short words that rise in one by one on the opening screen. */
+	/**
+	 * Full name, the big heading on the opening screen. Each part rises in on its own; the family
+	 * name (`family`: its position in the list) is drawn in the blue gradient.
+	 */
 	headline: {
-		ja: ['学ぶ。', '挑む。', '守る。'],
-		en: ['Learn.', 'Hack.', 'Protect.']
+		ja: ['タイン・', 'ヴォンメン'],
+		en: ['Vongmeng', 'TAING']
 	},
+	headlineFamily: { ja: 0, en: 1 },
+	/** Short introduction under the name on the opening screen. */
 	intro: {
-		ja: 'はじめまして、タイン・ヴォンメン（Vongmeng TAING）です。CTF大会への出場や国のデジタルイベントでの活動を通して、実践的なセキュリティスキルを磨いています。',
-		en: "Hi, I'm Vongmeng TAING, a cybersecurity student who sharpens real skills through CTF competitions and national digital events."
+		ja: 'はじめまして。プノンペン・アメリカン大学（AUPP）でサイバーセキュリティを学んでいます。CTF大会への出場や国のデジタルイベントでの活動を通して、実践的なスキルを磨いています。',
+		en: 'I study cybersecurity at the American University of Phnom Penh (AUPP) and sharpen practical skills through CTF competitions and national digital events.'
 	} as Text,
 	stats: [
 		{ value: 'Top 5', label: { ja: '瀾滄江・メコンCTF', en: 'Lancang-Mekong CTF' } },

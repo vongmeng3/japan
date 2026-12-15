@@ -4,14 +4,14 @@ const STORAGE_KEY = 'theme';
 
 /**
  * Light / dark colour theme. The initial value is applied before the page paints by a small
- * script in src/app.html (saved choice, otherwise the visitor's system setting), so there is no flash.
+ * script in src/app.html (saved choice, otherwise dark mode), so there is no flash.
  */
 class ThemeState {
-	current = $state<Theme>('light');
+	current = $state<Theme>('dark');
 
 	/** Read the theme that app.html already applied. Call once in the browser. */
 	restore() {
-		this.current = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+		this.current = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
 	}
 
 	toggle() {
